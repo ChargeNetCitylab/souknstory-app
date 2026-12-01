@@ -101,8 +101,9 @@ supabase/              schema.sql (run first) + seed.sql (demo data)
 
 ## Souk n Story food site (homepage)
 
-`/` is now the Souk n Story coming-soon page (`app/(food)/`): countdown plus a Souk Passport
-waitlist sign-up showing the four city stamps (Marrakech pre-stamped for Founding Flyers).
+`/` is now the Souk n Story coming-soon page (`app/(food)/`): countdown to the Jan 17, 2027 opening,
+Souk Passport waitlist sign-up, a four-city stamp teaser and a feedback form. `/privacy` and `/terms`
+cover ChargeNetCity LLC. Brand name, legal entity and dates live in `app/(food)/site.js`.
 The fuller pre-launch homepage (menu, passport, catering) is in git history, commit 841d8be. The travel app moved
 to its own route group (`app/(travel)/`) with every page at the same link, and its
 old home page is now `/explore`.
@@ -113,6 +114,7 @@ old home page is now `/explore`.
 2. In Vercel → Settings → Environment Variables, add `NEXT_PUBLIC_SUPABASE_URL` and
    `NEXT_PUBLIC_SUPABASE_ANON_KEY` (or `SUPABASE_SERVICE_ROLE_KEY`, server-only), then redeploy.
 3. See sign-ups in Supabase → Table Editor → `founding_flyers`.
+4. For the feedback form, also run `supabase/site_feedback.sql`; messages appear in `site_feedback`.
 
 Until those are set, the page still loads and the form asks people to email
 hello@souknstory.com instead.

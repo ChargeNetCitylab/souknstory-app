@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600;700&family=IBM+Plex+Mono:wght@500;600&family=Fraunces:opsz,wght@9..144,800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600;700&family=Doto:wght@800;900&family=IBM+Plex+Mono:wght@500;600&family=Fraunces:opsz,wght@9..144,800&display=swap");
 
 /* Souk n Story coming-soon site.
    Brand: zellige tile logo, Reem Kufi name, Fraunces headlines, Inter text, Plex Mono travel details.
@@ -159,3 +159,105 @@
 .ss-soon .ss-join { grid-area: form; align-self: center; }
 .ss-soon .ss-teaser { grid-area: teaser; margin-top: 0; }
 @media (max-width: 860px) { .ss-soon .ss-hero { grid-template-areas: "copy" "form" "teaser"; } }
+
+/* ===== Texture layer: thermal + grainy gradients, topographic lines, fluted glass,
+   dot-matrix digits, paper texture, halftone, blueprint grid ===== */
+.ss {
+  --noise-dark: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  --noise-paper: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .27  0 0 0 0 .18  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  --noise-light: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+.ss-hero { position: relative; isolation: isolate; overflow: hidden; background: #14110e; }
+.ss-fx { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.ss-fx-glow {
+  position: absolute; inset: -20%;
+  background:
+    radial-gradient(38% 46% at 78% 26%, rgba(227, 160, 27, 0.55), transparent 70%),
+    radial-gradient(34% 40% at 90% 78%, rgba(180, 73, 45, 0.6), transparent 70%),
+    radial-gradient(30% 36% at 8% 92%, rgba(46, 154, 131, 0.38), transparent 70%),
+    radial-gradient(26% 30% at 30% 10%, rgba(42, 63, 168, 0.28), transparent 70%);
+  filter: blur(30px) saturate(130%);
+  animation: ss-drift 26s ease-in-out infinite alternate;
+}
+@keyframes ss-drift { from { transform: translate3d(-2%, -1%, 0) scale(1); } to { transform: translate3d(2%, 2%, 0) scale(1.06); } }
+.ss-fx-topo { position: absolute; inset: 0; color: rgba(244, 239, 231, 0.09); }
+.ss-fx-grain { position: absolute; inset: 0; background-image: var(--noise-light); opacity: 0.16; mix-blend-mode: overlay; }
+@media (prefers-reduced-motion: reduce) { .ss-fx-glow { animation: none; } }
+
+/* fluted glass countdown with dot-matrix digits */
+.ss-cd {
+  position: relative; overflow: hidden;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.1) 0 1px, rgba(255, 255, 255, 0.025) 1px 7px, rgba(0, 0, 0, 0.12) 7px 8px, rgba(255, 255, 255, 0) 8px 14px),
+    rgba(28, 26, 23, 0.42);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+.ss-cd-cell { background: rgba(10, 9, 8, 0.55); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06); }
+.ss-cd-num { font-family: "Doto", "IBM Plex Mono", monospace; font-weight: 900; letter-spacing: 0.04em; color: #ffc24a; text-shadow: 0 0 14px rgba(227, 160, 27, 0.55); }
+
+/* paper texture on the passport card, teaser cards and feedback card */
+.ss-join, .ss-city, .ss-fb-form, .ss-legal {
+  background-color: #fbf7f0;
+  background-image: var(--noise-paper), radial-gradient(120% 80% at 0% 0%, rgba(227, 160, 27, 0.08), transparent 60%);
+  background-size: 220px 220px, auto;
+}
+
+/* teaser: inked stamps on paper */
+.ss-city { box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28); padding: 12px 10px 14px; }
+.ss-city-stamp { width: 100%; max-width: 112px; aspect-ratio: 1; margin-bottom: 6px; }
+.ss-city-stamp-art { width: 100%; height: 100%; }
+.ss-city-name { color: var(--ink); }
+.ss-city-ar { color: var(--terra); }
+.ss-city-soon { color: #7a7266; }
+
+/* halftone notice bar */
+.ss-notice {
+  background-color: var(--saff); color: var(--ink);
+  background-image: radial-gradient(rgba(28, 26, 23, 0.18) 1px, transparent 1.6px);
+  background-size: 7px 7px;
+  font-size: 14px; text-align: center; padding: 9px max(5vw, 16px);
+}
+.ss-notice a { font-weight: 600; }
+
+/* blueprint-grid feedback section */
+.ss-fb {
+  background-color: var(--navy); color: var(--cream);
+  background-image:
+    linear-gradient(rgba(156, 195, 230, 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(156, 195, 230, 0.16) 1px, transparent 1px),
+    linear-gradient(rgba(156, 195, 230, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(156, 195, 230, 0.07) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  padding: clamp(48px, 6vw, 88px) max(5vw, 16px);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center;
+}
+.ss-fb .ss-kicker { color: #9cc3e6; }
+.ss .ss-fb-copy p { color: #d6dcea; margin-top: 16px; max-width: 34em; }
+.ss-fb-form { color: var(--ink); border-radius: 20px; padding: 24px; box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35); }
+.ss-fb-form label { display: block; font-size: 14px; font-weight: 600; margin: 12px 0 6px; }
+.ss-fb-form label:first-child { margin-top: 0; }
+.ss-fb-form textarea, .ss-fb-form input:not([type="checkbox"]) { width: 100%; border: 1.5px solid #cfc5b5; border-radius: 12px; padding: 10px 12px; font: 16px Inter, sans-serif; background: #fff; color: var(--ink); min-height: 48px; }
+.ss-fb-form textarea { resize: vertical; }
+.ss-fb-form .ss-btn { margin-top: 16px; }
+.ss .ss-fine { font-size: 12px; color: #7a7266; margin-top: 8px; }
+.ss-fine a { color: inherit; }
+.ss-fb-done h3 { font-family: Fraunces, serif; font-size: 26px; }
+.ss .ss-fb-done p { color: var(--muted); margin-top: 6px; }
+
+/* footer legal line */
+.ss .ss-foot-legal { font-size: 13px; color: #a89e8f; }
+
+/* legal pages */
+.ss-legal-page { min-height: 100vh; display: flex; flex-direction: column; }
+.ss-legal { max-width: 760px; width: calc(100% - 32px); margin: clamp(24px, 5vw, 56px) auto; padding: clamp(24px, 4vw, 48px); border-radius: 20px; box-shadow: 0 10px 30px rgba(28, 26, 23, 0.08); flex: 1; }
+.ss-legal h1 { font-size: clamp(34px, 5vw, 48px); }
+.ss-legal h2 { font-size: 22px; margin-top: 28px; }
+.ss .ss-legal p, .ss-legal li { color: #3a352f; margin-top: 10px; }
+.ss-legal ul { padding-left: 20px; margin: 8px 0 0; }
+.ss .ss-legal-date { color: #7a7266; font-size: 14px; margin-top: 6px; }
+.ss-legal a { color: var(--terra); }
+
+@media (max-width: 860px) { .ss-fb { grid-template-columns: minmax(0, 1fr); } }

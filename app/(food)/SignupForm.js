@@ -82,7 +82,7 @@ export default function SignupForm({ closesIso, stamps, emptyStamps }) {
 
   return (
     <form className="ss-join" onSubmit={onSubmit} noValidate>
-      <p className="ss-kicker">{founding ? "Founding Flyer · until Feb 14" : "Join the waitlist"}</p>
+      <p className="ss-kicker">{founding ? "Founding Flyer · until we open Jan 17" : "Join the waitlist"}</p>
       <h2>Get your Souk Passport</h2>
       <p className="ss-join-sub">
         {founding
@@ -104,12 +104,19 @@ export default function SignupForm({ closesIso, stamps, emptyStamps }) {
       </div>
       <label className="ss-check">
         <input type="checkbox" name="smsConsent" defaultChecked />
-        <span>Text me when you open. A few texts a month at most. Reply STOP to opt out.</span>
+        <span>
+          Text me about my Souk Passport and opening day. Up to 4 texts a month; message and data rates may apply. Reply
+          STOP to opt out, HELP for help. Not required to sign up.
+        </span>
       </label>
       <button className="ss-btn ss-btn-full" type="submit" disabled={state.status === "sending"}>
         {state.status === "sending" ? "Issuing your passport…" : "Issue my passport"}
       </button>
       <p className="ss-err" role="alert">{state.status === "error" ? state.message : ""}</p>
+      <p className="ss-fine">
+        By signing up you agree to our <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>. Perks are part of a
+        concept still in development and may change.
+      </p>
     </form>
   );
 }
