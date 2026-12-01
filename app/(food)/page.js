@@ -1,63 +1,34 @@
 import { ART } from "@/lib/foodArt";
 import Countdown from "./Countdown";
 import SignupForm from "./SignupForm";
+import FeedbackForm from "./FeedbackForm";
+import { SITE, Svg, Notice, Header, PatternBand, Footer } from "./site";
+import { TOPO } from "@/lib/topo";
 import "./food.css";
 
 export const metadata = {
-  title: "Souk n Story · Moroccan kitchen coming to Charlotte",
+  title: "Souk n Story · Moroccan kitchen coming to Charlotte · Opening Jan 17",
 };
 
-// Launch details live here so the page updates from one place.
-const LAUNCH_ISO = "2027-02-12T11:00:00-05:00";
-const FOUNDING_CLOSES_ISO = "2027-02-15T00:00:00-05:00";
-
 const TEASER = [
-  { code: "RAK", city: "Marrakech", ar: "مراكش", hint: "Slow-braised" },
-  { code: "TNG", city: "Tangier", ar: "طنجة", hint: "Off the grill" },
-  { code: "ESU", city: "Essaouira", ar: "الصويرة", hint: "From the coast" },
-  { code: "CHF", city: "Chefchaouen", ar: "شفشاون", hint: "Blue-city bold" },
+  { code: "RAK", city: "Marrakech", ar: "مراكش", hint: "Slow-braised", rot: -6 },
+  { code: "TNG", city: "Tangier", ar: "طنجة", hint: "Off the grill", rot: 4 },
+  { code: "ESU", city: "Essaouira", ar: "الصويرة", hint: "From the coast", rot: -3 },
+  { code: "CHF", city: "Chefchaouen", ar: "شفشاون", hint: "Blue-city bold", rot: 5 },
 ];
-
-const Svg = ({ html, className }) => <div className={className} aria-hidden="true" dangerouslySetInnerHTML={{ __html: html }} />;
-
-function Wordmark({ arabic = false }) {
-  return (
-    <span className="ss-wm">
-      <span className="ss-wm-name">
-        Souk <i>n</i> Story
-      </span>
-      {arabic && (
-        <span className="ss-wm-ar" lang="ar">
-          سوق وحكاية
-        </span>
-      )}
-    </span>
-  );
-}
-
-function PatternBand() {
-  const order = ["ESU", "RAK", "TNG", "CHF"];
-  return (
-    <div className="ss-band" aria-hidden="true">
-      {Array.from({ length: 40 }, (_, i) => (
-        <Svg key={i} className="ss-band-tile" html={ART.tiles[order[i % 4]]} />
-      ))}
-    </div>
-  );
-}
 
 export default function ComingSoon() {
   return (
     <div className="ss ss-soon">
-      <header className="ss-top">
-        <span className="ss-brand">
-          <Svg className="ss-logo" html={ART.logo} />
-          <Wordmark />
-        </span>
-        <a className="ss-pill" href="#join">Join the waitlist</a>
-      </header>
+      <Notice />
+      <Header />
 
       <section className="ss-hero" id="join">
+        <div className="ss-fx" aria-hidden="true">
+          <div className="ss-fx-glow" />
+          <Svg className="ss-fx-topo" html={TOPO} />
+          <div className="ss-fx-grain" />
+        </div>
         <div className="ss-hero-copy">
           <p className="ss-kicker">Coming soon · Charlotte, NC</p>
           <h1>Morocco, no passport needed.</h1>
@@ -65,16 +36,21 @@ export default function ComingSoon() {
             A Moroccan kitchen is coming to Charlotte, delivering slow-braised tagines, fresh-made salads and warm
             msemen to your door. Every order stamps your Souk Passport; visit all four cities and your next bowl is on us.
           </p>
-          <Countdown launchIso={LAUNCH_ISO} />
-          <p className="ss-small">Opening February 2027. Waitlist members hear first.</p>
+          <Countdown launchIso={SITE.launchIso} />
+          <p className="ss-small">Opening {SITE.launchLabel}. Waitlist members hear first.</p>
         </div>
-        <SignupForm closesIso={FOUNDING_CLOSES_ISO} stamps={ART.stamps} emptyStamps={ART.emptyStamps} />
+        <SignupForm closesIso={SITE.foundingClosesIso} stamps={ART.stamps} emptyStamps={ART.emptyStamps} />
         <div className="ss-teaser">
-          <p className="ss-teaser-head">Four cities, one kitchen. A dish from each is revealed on <a href="https://instagram.com/souknstory">@souknstory</a> before we open.</p>
+          <p className="ss-teaser-head">
+            Four cities, four passport stamps. A dish from each is revealed on{" "}
+            <a href={SITE.instagram}>@souknstory</a> before we open.
+          </p>
           <ul className="ss-cities">
             {TEASER.map((c) => (
               <li className="ss-city" key={c.code}>
-                <Svg className="ss-city-icon" html={ART.icons[c.code]} />
+                <div className="ss-city-stamp" style={{ transform: `rotate(${c.rot}deg)` }}>
+                  <Svg className="ss-city-stamp-art" html={ART.teaserStamps[c.code]} />
+                </div>
                 <span className="ss-city-name">{c.city}</span>
                 <span className="ss-city-ar" lang="ar">{c.ar}</span>
                 <span className="ss-city-soon">{c.hint}</span>
@@ -82,23 +58,22 @@ export default function ComingSoon() {
             ))}
           </ul>
         </div>
+      </section>
 
+      <section className="ss-fb" id="feedback">
+        <div className="ss-fb-copy">
+          <p className="ss-kicker">Work in progress</p>
+          <h2>Help us build Souk n Story.</h2>
+          <p>
+            Everything here is a concept we’re still shaping: the dishes, the Souk Passport, the look, even the opening
+            date. If something excites you, confuses you or is missing, we want to hear it.
+          </p>
+        </div>
+        <FeedbackForm />
       </section>
 
       <PatternBand />
-
-      <footer className="ss-foot">
-        <div className="ss-brand">
-          <Svg className="ss-logo" html={ART.logo} />
-          <Wordmark arabic />
-        </div>
-        <div className="ss-foot-meta">
-          <p>Delivery across Charlotte · opening February 2027</p>
-          <p>
-            <a href="https://instagram.com/souknstory">@souknstory</a> · <a href="mailto:hello@souknstory.com">hello@souknstory.com</a>
-          </p>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }

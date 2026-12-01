@@ -3,7 +3,7 @@ import { createClient } from "@supabase/supabase-js";
 // Founding Flyer / Souk Passport waitlist sign-ups.
 // Needs the founding_flyers table (supabase/founding_flyers.sql) and these env vars on Vercel:
 //   NEXT_PUBLIC_SUPABASE_URL, and SUPABASE_SERVICE_ROLE_KEY (preferred) or NEXT_PUBLIC_SUPABASE_ANON_KEY.
-const FOUNDING_CLOSES = new Date("2027-02-15T00:00:00-05:00").getTime();
+const FOUNDING_CLOSES = new Date("2027-01-17T11:00:00-05:00").getTime(); // keep in sync with app/(food)/site.js
 
 export async function POST(request) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
