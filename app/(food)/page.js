@@ -4,6 +4,7 @@ import SignupForm from "./SignupForm";
 import FeedbackForm from "./FeedbackForm";
 import { SITE, Svg, Notice, Header, PatternBand, Footer } from "./site";
 import { TOPO } from "@/lib/topo";
+import { SCENE } from "@/lib/scene";
 import "./food.css";
 
 export const metadata = {
@@ -58,6 +59,15 @@ export default function ComingSoon() {
             ))}
           </ul>
         </div>
+      </section>
+
+      <section className="ss-scene" aria-label="Illustration: a tagine and mint tea at sunset in front of a Moroccan kasbah">
+        <Svg className="ss-scene-art" html={SCENE} />
+        <div className="ss-scene-copy">
+          <p className="ss-kicker">From the kasbah to your couch</p>
+          <h2>Slow-braised at sunset. Delivered in Charlotte.</h2>
+        </div>
+        <span className="ss-scene-tag">Illustration · food photos coming soon</span>
       </section>
 
       <section className="ss-fb" id="feedback">
