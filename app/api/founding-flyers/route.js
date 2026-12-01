@@ -1,7 +1,4 @@
 import { createClient } from "@supabase/supabase-js";
-import { DISHES } from "../../(food)/dishes";
-
-const DISH_IDS = new Set(DISHES.map((d) => d.id));
 
 // Founding Flyer / Souk Passport waitlist sign-ups.
 // Needs the founding_flyers table (supabase/founding_flyers.sql) and these env vars on Vercel:
@@ -29,11 +26,6 @@ export async function POST(request) {
   const digits = String(body.phone || "").replace(/\D/g, "");
   const phone = digits.length === 11 && digits.startsWith("1") ? digits.slice(1) : digits;
   const email = String(body.email || "").trim().slice(0, 200);
-  const zip = String(body.zip || "").replace(/\D/g, "").slice(0, 5);
-  const craveDishes = Array.isArray(body.craveDishes)
-    ? [...new Set(body.craveDishes.map(String))].filter((id) => DISH_IDS.has(id)).slice(0, 3)
-    : [];
-  const craveOther = String(body.craveOther || "").trim().slice(0, 200);
 
   if (!firstName) return Response.json({ error: "Add your first name." }, { status: 400 });
   if (phone.length !== 10) return Response.json({ error: "Add a 10-digit US mobile number." }, { status: 400 });
@@ -46,9 +38,6 @@ export async function POST(request) {
     first_name: firstName,
     phone,
     email: email || null,
-    zip: zip.length === 5 ? zip : null,
-    crave_dishes: craveDishes,
-    crave_other: craveOther || null,
     sms_consent: Boolean(body.smsConsent),
     is_founding: Date.now() < FOUNDING_CLOSES,
     source: "coming-soon",

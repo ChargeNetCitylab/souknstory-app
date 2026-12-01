@@ -1,7 +1,6 @@
 import { ART } from "@/lib/foodArt";
 import Countdown from "./Countdown";
 import SignupForm from "./SignupForm";
-import { DISHES } from "./dishes";
 import "./food.css";
 
 export const metadata = {
@@ -57,7 +56,7 @@ export default function ComingSoon() {
           <h1>Morocco, no passport needed.</h1>
           <p className="ss-lede">
             A Moroccan kitchen is coming to Charlotte, delivering slow-braised tagines, fresh-made salads and warm
-            msemen to your door. Help us build the menu: tell us the dish you’ve been missing.
+            msemen to your door. Every order stamps your Souk Passport; visit all four cities and your next bowl is on us.
           </p>
           <Countdown launchIso={LAUNCH_ISO} />
           <p className="ss-small">Opening February 2027. Waitlist members hear first.</p>
@@ -67,7 +66,7 @@ export default function ComingSoon() {
             ))}
           </div>
         </div>
-        <SignupForm closesIso={FOUNDING_CLOSES_ISO} stampHtml={ART.stamps.RAK} dishes={DISHES} />
+        <SignupForm closesIso={FOUNDING_CLOSES_ISO} stamps={ART.stamps} emptyStamps={ART.emptyStamps} />
       </section>
 
       <PatternBand />
