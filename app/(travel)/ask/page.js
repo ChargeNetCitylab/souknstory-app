@@ -41,7 +41,7 @@ export default function AskSoukPage() {
 
   return (
     <div className="flex-1 flex flex-col h-screen">
-      <ScreenHeader title="Ask Souk" subtitle="Your Moroccan friend in your pocket." onBack={() => router.push("/")} />
+      <ScreenHeader title="Ask Souk" subtitle="Your Moroccan friend in your pocket." onBack={() => router.push("/explore")} />
       <div className="px-5 pb-2.5 flex gap-2 overflow-x-auto">
         <Chip label="All cities" active={cityFilter === ""} onClick={() => setCityFilter("")} />
         {CITIES.map((c) => (

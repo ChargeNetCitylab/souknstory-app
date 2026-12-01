@@ -136,7 +136,7 @@ export function SelectField({ label, value, onChange, options }) {
 
 export function BottomNav({ active }) {
   const items = [
-    { key: "home", label: "Home", href: "/" },
+    { key: "home", label: "Home", href: "/explore" },
     { key: "hidden", label: "Explore", href: "/hidden" },
     { key: "trip", label: "My Trip", href: "/my-trip" },
     { key: "ask", label: "Ask", href: "/ask" },

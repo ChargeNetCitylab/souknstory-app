@@ -91,7 +91,7 @@ export default function BusinessDashboardPage() {
 
   return (
     <div className="flex-1 overflow-y-auto">
-      <ScreenHeader title="Business Dashboard" subtitle={`Signed in as ${user.email}`} onBack={() => router.push("/")} />
+      <ScreenHeader title="Business Dashboard" subtitle={`Signed in as ${user.email}`} onBack={() => router.push("/explore")} />
       <div className="px-5 pb-2 flex gap-2 overflow-x-auto">
         <Chip label="Claim a listing" active={tab === "claim"} onClick={() => setTab("claim")} />
         <Chip label="Suggest new" active={tab === "suggest"} onClick={() => setTab("suggest")} />
@@ -167,7 +167,7 @@ export default function BusinessDashboardPage() {
       </div>
 
       <div className="px-5 pb-6">
-        <GhostButton full onClick={async () => { await supabase.auth.signOut(); router.push("/"); }}>
+        <GhostButton full onClick={async () => { await supabase.auth.signOut(); router.push("/explore"); }}>
           Log out
         </GhostButton>
       </div>

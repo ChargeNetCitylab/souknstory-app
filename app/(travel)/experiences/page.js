@@ -25,7 +25,7 @@ export default function ExperiencesPage() {
 
   return (
     <div className="flex-1 overflow-y-auto">
-      <ScreenHeader title="Experiences" subtitle="Request-to-book for now — Stripe checkout comes later." onBack={() => router.push("/")} />
+      <ScreenHeader title="Experiences" subtitle="Request-to-book for now — Stripe checkout comes later." onBack={() => router.push("/explore")} />
       <div className="p-5">
         {experiences.map((e) => (
           <ExperienceCard key={e.id} exp={e} onAdd={addExp} added={added.includes(e.id)} />

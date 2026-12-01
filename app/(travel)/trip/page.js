@@ -85,7 +85,7 @@ export default function TripBuilderPage() {
         <ScreenHeader
           title="Your Morocco"
           subtitle={`Built around ${(prefs?.interests || []).slice(0, 3).join(", ") || "your preferences"}.`}
-          onBack={() => router.push("/")}
+          onBack={() => router.push("/explore")}
         />
         <div className="px-5 pb-6">
           {days.map((day) => (

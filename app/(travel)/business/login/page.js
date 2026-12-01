@@ -26,7 +26,7 @@ export default function BusinessLoginPage() {
 
   return (
     <div className="flex-1 overflow-y-auto">
-      <ScreenHeader title="For Business Owners" subtitle="Claim your listing or suggest a new one." onBack={() => router.push("/")} />
+      <ScreenHeader title="For Business Owners" subtitle="Claim your listing or suggest a new one." onBack={() => router.push("/explore")} />
       <div className="px-5 pb-8">
         <div className="bg-forest rounded-xl2 p-4.5 p-[18px] text-cream mb-5.5 mb-[22px] flex gap-3 items-start">
           <ZelligeStar size={26} color="#F6F1E6" />

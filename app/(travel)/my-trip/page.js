@@ -44,7 +44,7 @@ export default function MyTripPage() {
   return (
     <div className="flex-1 flex flex-col">
       <div className="flex-1 overflow-y-auto">
-        <ScreenHeader title="My Trip" subtitle="Everything you've built and saved." onBack={() => router.push("/")} />
+        <ScreenHeader title="My Trip" subtitle="Everything you've built and saved." onBack={() => router.push("/explore")} />
         <div className="px-5 pb-10">
           {loading && <p className="font-body text-sm text-muted">Loading…</p>}
 

@@ -98,3 +98,22 @@ lib/                   Supabase client + auth hook
 supabase/              schema.sql (run first) + seed.sql (demo data)
 ```
 "# souknstory-app" 
+
+## Souk n Story food site (homepage)
+
+`/` is now the Souk n Story coming-soon page (`app/(food)/`). The travel app moved
+to its own route group (`app/(travel)/`) with every page at the same link, and its
+old home page is now `/explore`.
+
+**Founding Flyer sign-ups** post to `/api/founding-flyers` and are saved in Supabase:
+
+1. In Supabase, run `supabase/founding_flyers.sql` (SQL Editor → New query → Run).
+2. In Vercel → Settings → Environment Variables, add `NEXT_PUBLIC_SUPABASE_URL` and
+   `NEXT_PUBLIC_SUPABASE_ANON_KEY` (or `SUPABASE_SERVICE_ROLE_KEY`, server-only), then redeploy.
+3. See sign-ups in Supabase → Table Editor → `founding_flyers`.
+
+Until those are set, the page still loads and the form asks people to email
+hello@souknstory.com instead.
+
+Brand artwork (logo, city icons, stamps, dish placeholders) lives in `lib/foodArt.js`.
+Launch date and Founding Flyer cut-off are at the top of `app/(food)/page.js`.

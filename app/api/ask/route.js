@@ -5,8 +5,8 @@ import { NextResponse } from "next/server";
 // public read of verified businesses; switch to the service role key
 // only if you need to bypass RLS for admin-only server routes).
 const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL,
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  process.env.NEXT_PUBLIC_SUPABASE_URL || "https://placeholder.supabase.co",
+  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "placeholder-anon-key"
 );
 
 /**
