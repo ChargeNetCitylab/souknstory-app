@@ -8,6 +8,9 @@ create table if not exists public.founding_flyers (
   first_name text not null,
   phone text not null unique,          -- 10 digits, US
   email text,
+  zip text,
+  crave_dishes text[] not null default '{}',  -- ids from app/(food)/dishes.js, up to 3
+  crave_other text,                          -- free-text dish request
   sms_consent boolean not null default false,
   is_founding boolean not null default true,  -- signed up before Feb 15, 2027
   source text default 'coming-soon',
@@ -24,3 +27,16 @@ create policy "website can add sign-ups"
   on public.founding_flyers for insert
   to anon
   with check (true);
+
+-- If you created the table before the dish question existed, this adds the new columns:
+alter table public.founding_flyers add column if not exists zip text;
+alter table public.founding_flyers add column if not exists crave_dishes text[] not null default '{}';
+alter table public.founding_flyers add column if not exists crave_other text;
+
+-- Most-wanted dishes (run any time in the SQL Editor):
+-- select dish, count(*) as votes
+--   from public.founding_flyers, unnest(crave_dishes) as dish
+--  group by dish order by votes desc;
+-- Write-in requests:
+-- select crave_other, zip, created_at from public.founding_flyers
+--  where crave_other is not null order by created_at desc;

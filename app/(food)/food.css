@@ -134,3 +134,16 @@
   .ss-join { padding: 20px; border-left-width: 8px; }
   .ss-foot-meta { text-align: left; }
 }
+
+/* coming-soon-only additions */
+.ss-soon .ss-hero { min-height: calc(100vh - 85px - 44px - 120px); }
+.ss .ss-join-sub { color: var(--muted); font-size: 15px; margin: 4px 0 12px; }
+.ss-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.ss-chip { min-height: 40px; padding: 8px 14px; border-radius: 999px; border: 1.5px solid #cfc5b5; background: #fff; color: var(--ink); font: 500 14px Inter, sans-serif; cursor: pointer; text-align: left; }
+.ss-chip[aria-pressed="true"] { background: var(--terra); border-color: var(--terra); color: #fff; }
+.ss-chip:disabled { opacity: 0.45; cursor: not-allowed; }
+.ss-chip:focus-visible { outline: 3px solid var(--saff); outline-offset: 2px; }
+.ss-grid2 { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 12px; }
+.ss-cities { display: flex; gap: 10px; margin-top: 26px; }
+.ss-city { width: 52px; height: 52px; border-radius: 12px; overflow: hidden; box-shadow: 0 0 0 2px rgba(244, 239, 231, 0.25); }
+.ss-soon .ss-top .ss-pill { white-space: nowrap; }

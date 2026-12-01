@@ -101,7 +101,9 @@ supabase/              schema.sql (run first) + seed.sql (demo data)
 
 ## Souk n Story food site (homepage)
 
-`/` is now the Souk n Story coming-soon page (`app/(food)/`). The travel app moved
+`/` is now the Souk n Story coming-soon page (`app/(food)/`): a waitlist sign-up that also asks
+which Moroccan dish people crave (pick up to three from `app/(food)/dishes.js`, plus a write-in).
+The fuller pre-launch homepage (menu, passport, catering) is in git history, commit 841d8be. The travel app moved
 to its own route group (`app/(travel)/`) with every page at the same link, and its
 old home page is now `/explore`.
 
@@ -110,7 +112,8 @@ old home page is now `/explore`.
 1. In Supabase, run `supabase/founding_flyers.sql` (SQL Editor → New query → Run).
 2. In Vercel → Settings → Environment Variables, add `NEXT_PUBLIC_SUPABASE_URL` and
    `NEXT_PUBLIC_SUPABASE_ANON_KEY` (or `SUPABASE_SERVICE_ROLE_KEY`, server-only), then redeploy.
-3. See sign-ups in Supabase → Table Editor → `founding_flyers`.
+3. See sign-ups in Supabase → Table Editor → `founding_flyers`. The bottom of
+   `supabase/founding_flyers.sql` has queries that count the most-wanted dishes.
 
 Until those are set, the page still loads and the form asks people to email
 hello@souknstory.com instead.
