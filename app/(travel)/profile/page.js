@@ -22,7 +22,7 @@ export default function ProfilePage() {
   return (
     <div className="flex-1 flex flex-col">
       <div className="flex-1 overflow-y-auto">
-        <ScreenHeader title="Profile" onBack={() => router.push("/")} />
+        <ScreenHeader title="Profile" onBack={() => router.push("/explore")} />
         <div className="p-5">
           <div className="bg-white border border-[#EFE8D8] rounded-xl2 p-4.5 p-[18px] mb-4">
             <SectionLabel>Traveler profile</SectionLabel>

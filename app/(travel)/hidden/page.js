@@ -51,7 +51,7 @@ export default function HiddenMoroccoPage() {
   return (
     <div className="flex-1 flex flex-col">
       <div className="flex-1 overflow-y-auto">
-        <ScreenHeader title="Hidden Morocco" subtitle="Curated, not ranked. Never fabricated." onBack={() => router.push("/")} />
+        <ScreenHeader title="Hidden Morocco" subtitle="Curated, not ranked. Never fabricated." onBack={() => router.push("/explore")} />
         <div className="px-5 pb-2.5 flex gap-2 overflow-x-auto">
           <Chip label="All cities" active={city === "All"} onClick={() => setCity("All")} />
           {CITIES.map((c) => <Chip key={c} label={c} active={city === c} onClick={() => setCity(c)} />)}
