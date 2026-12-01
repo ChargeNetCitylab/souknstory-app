@@ -1,7 +1,33 @@
 "use client";
 import { useState } from "react";
 
-export default function SignupForm({ closesIso, stampHtml }) {
+const CITIES = [
+  { code: "RAK", rot: -8 },
+  { code: "TNG", rot: 5 },
+  { code: "ESU", rot: -3 },
+  { code: "CHF", rot: 7 },
+];
+
+function Stamps({ stamps, emptyStamps, founding }) {
+  return (
+    <div className="ss-form-stamps" aria-label={founding ? "Souk Passport: Marrakech stamped, three cities to go" : "Souk Passport: four cities to visit"}>
+      {CITIES.map(({ code, rot }) => {
+        const filled = founding && code === "RAK";
+        return (
+          <div
+            key={code}
+            className="ss-form-stamp"
+            style={filled ? { transform: `rotate(${rot}deg)` } : undefined}
+            aria-hidden="true"
+            dangerouslySetInnerHTML={{ __html: filled ? stamps[code] : emptyStamps[code] }}
+          />
+        );
+      })}
+    </div>
+  );
+}
+
+export default function SignupForm({ closesIso, stamps, emptyStamps }) {
   const founding = Date.now() < new Date(closesIso).getTime();
   const [state, setState] = useState({ status: "idle", message: "" });
 
@@ -28,7 +54,7 @@ export default function SignupForm({ closesIso, stampHtml }) {
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok) {
-        setState({ status: "done", message: data.already ? "You’re already on the list." : "", name: body.firstName });
+        setState({ status: "done", already: data.already, name: body.firstName });
       } else if (res.status === 503) {
         setState({ status: "error", message: "Sign-ups open in a few days. Email hello@souknstory.com and we’ll add you by hand." });
       } else {
@@ -42,13 +68,13 @@ export default function SignupForm({ closesIso, stampHtml }) {
   if (state.status === "done") {
     return (
       <div className="ss-join ss-join-done" role="status">
-        <div className="ss-join-stamp" aria-hidden="true" dangerouslySetInnerHTML={{ __html: stampHtml }} />
+        <Stamps stamps={stamps} emptyStamps={emptyStamps} founding={founding} />
         <h2>Welcome aboard, {state.name}.</h2>
         <p>
-          {state.message ? `${state.message} ` : ""}
+          {state.already ? "You were already on the list. " : ""}
           {founding
-            ? "You’re a Founding Flyer: Marrakech is already stamped in your passport. We’ll text you when boarding opens on Feb 12."
-            : "Your Souk Passport is ready. We’ll text you when boarding opens on Feb 12."}
+            ? "You’re a Founding Flyer: Marrakech is already stamped in your passport. We’ll text you when we open."
+            : "Your Souk Passport is ready. We’ll text you when we open."}
         </p>
       </div>
     );
@@ -56,13 +82,14 @@ export default function SignupForm({ closesIso, stampHtml }) {
 
   return (
     <form className="ss-join" onSubmit={onSubmit} noValidate>
-      <p className="ss-kicker">{founding ? "Founding Flyer · until Feb 14" : "Souk Passport"}</p>
-      <h2>{founding ? "Get your passport before we open" : "Get your Souk Passport"}</h2>
-      <ul className="ss-join-perks">
-        <li>Marrakech stamped before your first order</li>
-        <li>Bonus stamps opening week</li>
-        <li>A free bowl every time you visit all four cities</li>
-      </ul>
+      <p className="ss-kicker">{founding ? "Founding Flyer · until Feb 14" : "Join the waitlist"}</p>
+      <h2>Get your Souk Passport</h2>
+      <p className="ss-join-sub">
+        {founding
+          ? "Sign up before we open and Marrakech is stamped for you. Visit all four cities for a free bowl."
+          : "Every order stamps a city. Visit all four for a free bowl."}
+      </p>
+      <Stamps stamps={stamps} emptyStamps={emptyStamps} founding={founding} />
       <label htmlFor="ss-fn">First name</label>
       <input id="ss-fn" name="firstName" autoComplete="given-name" required />
       <label htmlFor="ss-ph">Mobile number</label>
@@ -77,7 +104,7 @@ export default function SignupForm({ closesIso, stampHtml }) {
       </div>
       <label className="ss-check">
         <input type="checkbox" name="smsConsent" defaultChecked />
-        <span>Text me about my passport and opening day. A few texts a month at most. Reply STOP to opt out.</span>
+        <span>Text me when you open. A few texts a month at most. Reply STOP to opt out.</span>
       </label>
       <button className="ss-btn ss-btn-full" type="submit" disabled={state.status === "sending"}>
         {state.status === "sending" ? "Issuing your passport…" : "Issue my passport"}

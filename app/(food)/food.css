@@ -134,3 +134,28 @@
   .ss-join { padding: 20px; border-left-width: 8px; }
   .ss-foot-meta { text-align: left; }
 }
+
+/* coming-soon-only additions */
+.ss-soon .ss-hero { min-height: calc(100vh - 85px - 44px - 120px); }
+.ss .ss-join-sub { color: var(--muted); font-size: 15px; margin: 4px 0 12px; }
+.ss-form-stamps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 6px 0 4px; }
+.ss-form-stamp { aspect-ratio: 1; }
+.ss-join-done .ss-form-stamps { margin-bottom: 14px; }
+.ss-teaser { margin-top: 30px; }
+.ss .ss-teaser-head { color: #d8d0c3; font-size: 15px; margin-bottom: 14px; max-width: 34em; }
+.ss-teaser-head a { color: var(--saff); }
+.ss-cities { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; max-width: 560px; }
+.ss-city { background: #2a2722; border-radius: 16px; padding: 12px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; }
+.ss-city-icon { width: 100%; max-width: 92px; aspect-ratio: 1; border-radius: 14px; overflow: hidden; margin-bottom: 8px; }
+.ss-city-name { font-family: "Reem Kufi", Inter, sans-serif; font-weight: 700; font-size: 17px; color: var(--cream); line-height: 1.1; }
+.ss-city-ar { font-family: "Reem Kufi", sans-serif; font-size: 13px; color: var(--saff); }
+.ss-city-soon { font-family: "IBM Plex Mono", monospace; font-size: 11px; color: #a89e8f; margin-top: 4px; }
+@media (max-width: 560px) { .ss-cities { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ss-soon .ss-top .ss-pill { white-space: nowrap; }
+
+/* hero layout: copy + teaser on the left, sign-up on the right; on phones the sign-up comes before the teaser */
+.ss-soon .ss-hero { grid-template-areas: "copy form" "teaser form"; align-items: start; }
+.ss-soon .ss-hero-copy { grid-area: copy; align-self: end; }
+.ss-soon .ss-join { grid-area: form; align-self: center; }
+.ss-soon .ss-teaser { grid-area: teaser; margin-top: 0; }
+@media (max-width: 860px) { .ss-soon .ss-hero { grid-template-areas: "copy" "form" "teaser"; } }

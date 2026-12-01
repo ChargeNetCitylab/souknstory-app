@@ -101,7 +101,9 @@ supabase/              schema.sql (run first) + seed.sql (demo data)
 
 ## Souk n Story food site (homepage)
 
-`/` is now the Souk n Story coming-soon page (`app/(food)/`). The travel app moved
+`/` is now the Souk n Story coming-soon page (`app/(food)/`): countdown plus a Souk Passport
+waitlist sign-up showing the four city stamps (Marrakech pre-stamped for Founding Flyers).
+The fuller pre-launch homepage (menu, passport, catering) is in git history, commit 841d8be. The travel app moved
 to its own route group (`app/(travel)/`) with every page at the same link, and its
 old home page is now `/explore`.
 
