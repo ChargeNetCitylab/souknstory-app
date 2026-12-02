@@ -11,7 +11,7 @@ export const SITE = {
   launchLabel: "Sunday, January 17, 2027",
   foundingClosesIso: "2027-01-17T11:00:00-05:00", // Founding Flyers = signed up before opening
   policyDate: "December 1, 2026",
-  hours: "Tue–Sun 11 AM – 9 PM · Closed Mondays",
+  hours: "Tue–Thu, Sat & Sun 11 AM – 9 PM · Fri 2 – 9 PM (no lunch, closed for Jumu'ah) · Closed Mondays",
 };
 
 export const Svg = ({ html, className }) => <div className={className} aria-hidden="true" dangerouslySetInnerHTML={{ __html: html }} />;
